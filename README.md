@@ -70,7 +70,7 @@ For a detailed breakdown of individual source files and classes, see the source 
 
 ## 🏗️ Architecture Overview
 
-## 🏗️ Architecture
+
 
 ```mermaid
 flowchart TD
