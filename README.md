@@ -1,70 +1,113 @@
 # 🔍 Mini Search Engine
 
-A **production-quality, offline full-text search engine** built from scratch in Modern C++17. Designed to showcase software engineering skills, data structures, and information retrieval concepts — suitable for internship interviews and GitHub portfolios.
+![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
+![CMake](https://img.shields.io/badge/CMake-Build-green)
+![MIT License](https://img.shields.io/badge/License-MIT-yellow)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey)
 
+A command-line full-text search engine built in Modern C++17 that supports document indexing, Boolean queries, phrase search, TF-IDF ranking, trie-based autocomplete, and index serialization.
+
+This project demonstrates data structures, information retrieval concepts, object-oriented design, and modern C++ software engineering practices.
 ---
 
+## Motivation
+
+This project was built to explore the core ideas behind search engines and information retrieval systems while strengthening Modern C++ software engineering skills.
+
+---
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| **Inverted Index** | Hash-map based `O(1)` average lookup per term |
-| **Positional Posting Lists** | Enables exact phrase search across documents |
-| **TF-IDF Ranking** | Log-normalized TF × smooth IDF — documents ranked by relevance |
-| **Trie Autocomplete** | Prefix-based word suggestions in `O(L + K)` |
-| **Query Types** | Single-word, AND, OR, and `"phrase"` queries |
-| **Index Serialization** | Save/load the index to disk — no re-indexing needed |
-| **Corpus Statistics** | Document count, vocabulary size, top-N terms, avg length |
-| **Graceful Error Handling** | Missing dirs, empty files, bad queries — no crashes |
-| **RAII & Smart Pointers** | Zero raw ownership; memory-safe throughout |
+- Fast inverted index
+- TF-IDF ranking
+- Phrase search
+- Boolean queries
+- Trie autocomplete
+- Index serialization
+- Corpus statistics
+- Memory-safe implementation
+---
+## 🛠️ Technologies
 
+- **Language:** Modern C++17
+- **Build System:** CMake
+- **Libraries:** Standard Template Library (STL)
+- **Filesystem:** `std::filesystem`
+- **Development Environment:** Visual Studio / GCC / Clang (depending on what you used)
 ---
 
+## Quick Start
+
+git clone ...
+
+cd MiniSearchEngine
+
+mkdir build
+
+cd build
+
+cmake ..
+
+cmake --build .
+
+./search_engine
+
+---
 ## 📁 Project Structure
 
 ```
 MiniSearchEngine/
-├── include/
-│   ├── Document.h           # Document metadata (id, name, path, token count)
-│   ├── TextNormalizer.h     # Normalization pipeline (lowercase, strip punct)
-│   ├── Trie.h               # Trie + TrieNode for autocomplete
-│   ├── Indexer.h            # Inverted index builder (positional posting lists)
-│   ├── Ranker.h             # TF-IDF scorer
-│   ├── QueryParser.h        # AND / OR / Phrase / Single query parser
-│   ├── SearchEngine.h       # Search coordinator (AND intersect, OR union, phrase)
-│   ├── Statistics.h         # Corpus-level analytics
-│   └── IndexSerializer.h    # Save & load index to/from disk
-│
-├── src/
-│   ├── Document.cpp
-│   ├── TextNormalizer.cpp
-│   ├── Trie.cpp
-│   ├── Indexer.cpp
-│   ├── Ranker.cpp
-│   ├── QueryParser.cpp
-│   ├── SearchEngine.cpp
-│   ├── Statistics.cpp
-│   └── IndexSerializer.cpp
-│
-├── documents/               # Sample .txt documents to index
-│   ├── machine_learning.txt
-│   ├── data_structures.txt
-│   ├── cpp_programming.txt
-│   ├── information_retrieval.txt
-│   └── operating_systems.txt
-│
-├── tests/
-│   └── test_main.cpp        # Lightweight test harness (~50 test cases)
-│
-├── main.cpp                 # Interactive CLI (REPL)
-├── CMakeLists.txt           # CMake build file
-└── README.md
+├── include/          # Header files
+├── src/              # Source code
+├── documents/        # Sample text corpus
+├── tests/            # Test suite
+├── main.cpp          # CLI entry point
+├── CMakeLists.txt    # Build configuration
+├── README.md         # Project documentation
+└── LICENSE           # MIT License
+For a detailed breakdown of individual source files and classes, see the source tree in the repository.
 ```
+---
+
+## 🏗️ Architecture Overview
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    Docs[Text Documents] --> TN[TextNormalizer]
+    TN --> IDX[Indexer]
+
+    IDX --> INV[Inverted Index]
+    IDX --> TR[Trie]
+    IDX --> SER[IndexSerializer]
+
+    User[User Query] --> QP[QueryParser]
+    QP --> SE[SearchEngine]
+
+    INV --> SE
+    TR --> SE
+    SER -. Load/Save .-> SE
+
+    SE --> RK[Ranker]
+    RK --> OUT[Ranked Results]
+
+    IDX --> ST[Statistics]
+```
+
+### 🔄 Data Flow
+
+1. **Indexer** reads all `.txt` documents from the selected directory.
+2. **TextNormalizer** converts text to lowercase, removes punctuation, and tokenizes the content.
+3. **Indexer** builds the **inverted index**, **positional posting lists**, and **Trie** for autocomplete.
+4. **QueryParser** parses and normalizes the user's query into supported query types.
+5. **SearchEngine** executes single-word, Boolean (`AND`/`OR`), or phrase searches.
+6. **Ranker** computes **TF-IDF** scores and ranks matching documents by relevance.
+7. Results are displayed through the interactive command-line interface.
 
 ---
 
 ## 🛠️ Build Instructions
-
+---
 ### Option 1 — Using CMake (Recommended)
 
 ```bash
@@ -203,45 +246,6 @@ Expected output:
 ═══════════════════════════════════════════
 ```
 
----
-
-## 🏗️ Architecture Overview
-
-```
-                         ┌─────────────┐
-User Input ──────────── │  main.cpp   │ (CLI / REPL)
-                         └──────┬──────┘
-                                │
-                    ┌───────────▼───────────┐
-                    │     QueryParser       │
-                    │  (parse raw string)   │
-                    └───────────┬───────────┘
-                                │ ParsedQuery
-                    ┌───────────▼───────────┐
-                    │    SearchEngine       │◄─── Indexer (read-only ref)
-                    │ (AND/OR/phrase logic) │◄─── Ranker  (TF-IDF)
-                    └───────────┬───────────┘
-                                │ vector<SearchResult>
-                         ┌──────▼──────┐
-                         │  Indexer    │
-                         │  - Documents│
-                         │  - Inv. Idx │ ◄── IndexSerializer (save/load)
-                         │  - Trie     │
-                         └─────────────┘
-                                ▲
-                    ┌───────────┴───────────┐
-                    │   TextNormalizer      │
-                    │ (normalize, tokenize) │
-                    └───────────────────────┘
-```
-
-Data flow:
-1. `FileReader` (inside `Indexer`) reads `.txt` files
-2. `TextNormalizer` normalizes and tokenizes text
-3. `Indexer` builds the inverted index (positional posting lists) and populates the `Trie`
-4. `QueryParser` classifies user input and normalizes query terms
-5. `SearchEngine` executes the appropriate set operation (AND/OR/phrase)
-6. `Ranker` scores candidate documents using TF-IDF and returns sorted results
 
 ---
 
@@ -278,7 +282,28 @@ Data flow:
 | Top-N statistics | `O(V log N)` | `std::partial_sort` |
 
 ---
+## 🛠️ Skills Demonstrated
 
+### Programming
+- Modern C++17
+- Object-Oriented Programming (OOP)
+- Standard Template Library (STL)
+
+### Data Structures & Algorithms
+- Inverted Index
+- Trie
+- Hash Maps (`std::unordered_map`)
+- Positional Posting Lists
+- TF-IDF Ranking
+
+### Software Engineering
+- Modular Project Architecture
+- CMake Build System
+- File Serialization
+- RAII & Smart Pointers
+- Command-Line Interface (CLI) Development
+
+---
 ## 🔮 Future Improvements
 
 - **BM25 Ranking** — Replace TF-IDF with BM25 for better length normalization
