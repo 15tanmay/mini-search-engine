@@ -1,0 +1,38 @@
+# Build folders
+build/
+cmake-build-debug/
+cmake-build-release/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Visual Studio
+.vs/
+*.vcxproj*
+*.sln
+
+# Executables
+*.exe
+*.out
+
+# Object files
+*.o
+*.obj
+
+# Test outputs
+test_out.txt
+test_err.txt
+test_stdout.txt
+test_stderr.txt
+
+# Search engine index
+*.mse
+
+# VS Code settings
+.vscode/
+
+# macOS
+.DS_Store
