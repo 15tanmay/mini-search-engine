@@ -1,0 +1,69 @@
+Information Retrieval and Search Engines
+
+Information retrieval (IR) is the science of searching for information within large collections
+of unstructured data such as text documents, web pages, and databases. The goal is to retrieve
+documents that are relevant to a user's information need, expressed as a query.
+
+How Search Engines Work
+
+Document Crawling and Collection
+Web search engines use automated programs called crawlers or spiders to discover and download
+web pages. The crawler starts from a set of seed URLs, downloads each page, extracts links,
+and adds new links to a queue for later crawling. A large search engine may index billions
+of documents.
+
+Text Preprocessing
+Before indexing, documents undergo a preprocessing pipeline:
+- Tokenization: splitting text into individual words or tokens
+- Normalization: converting to lowercase and removing punctuation
+- Stop word removal: filtering out common words like "the", "a", "is"
+- Stemming or lemmatization: reducing words to their base forms
+
+Inverted Index
+The central data structure in a search engine is the inverted index. An inverted index maps
+each unique term to the list of documents containing that term (called a posting list). This
+allows the engine to quickly find all documents relevant to a query term in O(1) time instead
+of scanning every document.
+
+The posting list for each term typically stores:
+- Document identifiers
+- Term frequency within each document
+- Positional information for phrase queries
+
+Relevance Ranking
+
+Term Frequency-Inverse Document Frequency (TF-IDF)
+TF-IDF is a classical ranking formula that measures how important a term is to a document
+within a collection. The term frequency (TF) measures how often a term appears in a document.
+The inverse document frequency (IDF) penalizes terms that appear in many documents, since
+common terms carry less discriminative information.
+
+TF-IDF score = TF(t,d) x IDF(t) = (freq of t in d) x log(N / df(t))
+
+where N is the total number of documents and df(t) is the number of documents containing t.
+
+BM25
+BM25 (Best Match 25) is an improved probabilistic ranking function used by many modern search
+engines. It extends TF-IDF by accounting for document length normalization and applying
+saturation to term frequency, preventing a single high-frequency term from dominating.
+
+Vector Space Model
+The vector space model represents documents and queries as vectors in a high-dimensional space
+where each dimension corresponds to a term. Relevance is measured by the cosine similarity
+between the document and query vectors.
+
+Query Processing
+
+Boolean Queries
+AND queries require all terms to appear in the result. They are evaluated by intersecting
+posting lists. OR queries require any term to appear. Phrase queries require terms to appear
+consecutively, checked using positional indexes.
+
+Query Expansion
+Search engines expand queries with synonyms or related terms to improve recall. Spell
+correction and suggestion systems help users refine their queries.
+
+Autocomplete and Query Suggestion
+Trie data structures efficiently support prefix-based autocomplete. When a user types a prefix,
+the engine traverses the trie to find all words sharing that prefix and returns them as
+suggestions, ranked by frequency or recency.

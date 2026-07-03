@@ -1,0 +1,69 @@
+Operating Systems and System Programming
+
+An operating system (OS) is the fundamental software that manages a computer's hardware and
+provides services for application programs. The OS abstracts the physical hardware into
+a convenient and safe programming interface.
+
+Process Management
+
+Processes and Threads
+A process is an instance of a running program with its own memory space, file descriptors,
+and execution context. A thread is a lightweight unit of execution within a process that shares
+the process's memory. Multi-threading allows programs to perform multiple tasks concurrently,
+improving responsiveness and throughput on multi-core processors.
+
+Scheduling
+The operating system scheduler decides which process or thread runs on the CPU at any given
+time. Scheduling algorithms include:
+- First-Come-First-Served (FCFS): processes run in arrival order
+- Round Robin: each process gets a fixed time slice (quantum)
+- Priority Scheduling: higher-priority processes preempt lower-priority ones
+- Completely Fair Scheduler (CFS): the default Linux scheduler, aims to give each process
+  a proportional share of CPU time
+
+Context Switching
+When the OS switches from one process to another, it saves the current process state (registers,
+program counter, stack pointer) and restores the saved state of the next process. Context
+switching has overhead and should be minimized in performance-critical systems.
+
+Memory Management
+
+Virtual Memory
+Virtual memory gives each process the illusion of having its own large, contiguous address
+space. The OS and hardware Memory Management Unit (MMU) translate virtual addresses to
+physical addresses using page tables. Pages are loaded from disk on demand (demand paging).
+
+Memory Allocation
+The OS allocates physical memory in fixed-size pages (typically 4KB). The heap allocator
+(malloc/free in C, new/delete in C++) manages dynamic memory within a process's address space.
+Fragmentation and memory leaks are common challenges in manual memory management.
+
+File Systems
+
+A file system organizes data on storage devices. Common file systems include:
+- ext4: the standard Linux file system with journaling for crash safety
+- NTFS: the Windows file system with permissions and journaling
+- FAT32: a simple, widely-compatible file system for removable media
+
+Inodes and Directory Trees
+Unix file systems use inodes to store file metadata (size, permissions, timestamps, data block
+pointers). Directories map filenames to inodes. Hard links allow multiple directory entries
+to point to the same inode.
+
+Concurrency and Synchronization
+
+Mutual Exclusion
+A mutex (mutual exclusion lock) ensures that only one thread accesses a critical section at
+a time. Incorrect locking can cause deadlocks (where threads wait for each other forever) or
+race conditions (where the outcome depends on timing).
+
+Semaphores and Condition Variables
+Semaphores and condition variables are synchronization primitives that allow threads to wait
+for specific conditions before proceeding, enabling producer-consumer patterns and other
+coordination.
+
+System Calls
+User-space programs interact with the OS kernel through system calls. Common system calls
+include open, read, write, close (file I/O), fork, exec (process creation), mmap (memory
+mapping), and socket (network communication). System calls cross the user-kernel boundary and
+have higher overhead than regular function calls.

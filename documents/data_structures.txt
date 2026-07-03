@@ -1,0 +1,61 @@
+Data Structures and Algorithms
+
+Data structures and algorithms are the foundation of computer science and software engineering.
+Every efficient software system relies on choosing the right data structure and algorithm for
+the problem at hand.
+
+Fundamental Data Structures
+
+Arrays and Dynamic Arrays
+An array is a contiguous block of memory holding elements of the same type. Arrays provide
+constant time O(1) random access by index. Dynamic arrays like std::vector in C++ resize
+automatically by allocating a new larger block and copying elements when capacity is exceeded.
+The amortized cost of appending to a dynamic array is O(1).
+
+Linked Lists
+A linked list stores elements as nodes where each node holds a value and a pointer to the next
+node. Linked lists provide O(1) insertion and deletion at known positions but O(n) search.
+Doubly linked lists additionally hold a pointer to the previous node, allowing bidirectional
+traversal.
+
+Hash Tables
+Hash tables provide average O(1) insertion, deletion, and lookup by mapping keys to indices
+using a hash function. Collisions are resolved by chaining or open addressing. In C++,
+std::unordered_map and std::unordered_set implement hash tables.
+
+Trees
+Binary search trees maintain sorted order and provide O(log n) operations when balanced.
+Self-balancing trees like AVL trees and Red-Black trees guarantee O(log n) height.
+The C++ std::map and std::set use Red-Black trees internally.
+
+Heaps
+A heap is a complete binary tree where the parent is always larger (max-heap) or smaller
+(min-heap) than its children. Heaps support O(log n) insertion and O(log n) extraction of
+the minimum or maximum element. std::priority_queue implements a heap in C++.
+
+Graphs
+A graph consists of vertices connected by edges. Graphs can be directed or undirected,
+weighted or unweighted. Common representations include adjacency matrices and adjacency lists.
+Graph algorithms include Breadth-First Search (BFS), Depth-First Search (DFS), Dijkstra's
+shortest path, and Minimum Spanning Tree algorithms like Prim's and Kruskal's.
+
+Important Algorithms
+
+Sorting
+The most efficient comparison-based sorting algorithms run in O(n log n) time. These include
+merge sort, heap sort, and quick sort. For special data, counting sort and radix sort can
+achieve O(n) time complexity.
+
+Searching
+Binary search finds an element in a sorted array in O(log n) time by repeatedly halving the
+search space. Hash-based lookup achieves O(1) average time.
+
+Dynamic Programming
+Dynamic programming solves problems by breaking them into overlapping subproblems and storing
+results to avoid recomputation. Classic examples include the Fibonacci sequence, longest common
+subsequence, and the knapsack problem.
+
+Algorithmic Complexity
+Analyzing the time and space complexity of algorithms using Big-O notation is essential for
+writing efficient software. A programmer who understands data structures and algorithms can
+design solutions that scale with input size.

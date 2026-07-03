@@ -1,0 +1,55 @@
+Modern C++ Programming
+
+C++ is a general-purpose programming language created by Bjarne Stroustrup. Modern C++ refers
+to the language standards C++11 and later, which introduced sweeping improvements to the
+language that make it safer, more expressive, and easier to use correctly.
+
+Core Language Features
+
+Smart Pointers and Memory Management
+Modern C++ replaces raw pointer ownership with smart pointers. std::unique_ptr provides
+exclusive ownership with automatic destruction when it goes out of scope (RAII). std::shared_ptr
+implements reference-counted shared ownership. std::weak_ptr breaks reference cycles without
+affecting the reference count. Using smart pointers eliminates most memory leaks and dangling
+pointer bugs.
+
+Move Semantics
+C++11 introduced rvalue references and move semantics, allowing resources to be moved rather
+than copied. This dramatically improves performance when returning objects from functions
+or inserting into containers. The move constructor and move assignment operator transfer
+ownership of resources in O(1) time instead of deep-copying them.
+
+Lambda Expressions
+Lambdas provide a concise syntax for defining anonymous function objects inline. They can
+capture variables from the enclosing scope by value or by reference. Lambdas work seamlessly
+with STL algorithms like std::sort, std::for_each, and std::transform.
+
+Range-based For Loops
+The range-based for loop iterates over any container that provides begin() and end() iterators.
+This provides clean, readable code without manual index management.
+
+Auto and Type Deduction
+The auto keyword lets the compiler deduce variable types from initializers. Combined with
+decltype and structured bindings (C++17), type deduction reduces verbosity and makes generic
+code easier to write.
+
+Standard Template Library
+
+The STL provides battle-tested, high-performance containers and algorithms:
+- std::vector: dynamic array with cache-friendly contiguous storage
+- std::deque: double-ended queue with O(1) push and pop from both ends
+- std::map / std::set: ordered containers backed by Red-Black trees
+- std::unordered_map / std::unordered_set: hash-based O(1) average containers
+- std::priority_queue: heap-based container for priority operations
+- std::string: safe, efficient string handling
+
+Concurrency
+C++11 introduced a standard threading library including std::thread, std::mutex,
+std::condition_variable, and atomic operations. C++20 added coroutines and a rich set
+of synchronization primitives through the concurrency library.
+
+Best Practices in Modern C++
+Write const-correct code by marking variables and member functions const whenever possible.
+Prefer stack allocation over heap allocation. Use RAII to tie resource lifetimes to scope.
+Prefer algorithms over raw loops. Avoid raw arrays in favor of std::array or std::vector.
+Write small, focused functions. Use references to avoid unnecessary copies.
